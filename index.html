@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frutas Fácil Fit | +350 receitas práticas com frutas</title>
+<meta name="description" content="Melhore sua alimentação com mais de 350 receitas práticas com frutas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde:#1f5a1a; --verde-esc:#123a10; --verde-claro:#2f7a26; --creme:#fdf4e3;
+    --laranja:#f26a1b; --laranja-esc:#d9540c; --texto:#1d2a1b; --cinza:#5b6459; --branco:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texto);background:#fff;line-height:1.5}
+  img{max-width:100%;display:block}
+  /* Evita palavra sozinha na última linha */
+  h1,h2,h3,.alerta,.ponte,.soma,.sub,.btn,.receita span{text-wrap:balance}
+  p,li,summary{text-wrap:pretty}
+  .wrap{max-width:980px;margin:0 auto;padding:0 18px}
+  section{padding:48px 0}
+  h1,h2,h3{line-height:1.2;font-weight:800}
+  h2{font-size:clamp(22px,4.6vw,32px);text-align:center;margin-bottom:22px}
+  .destaque{color:var(--verde-claro)}
+  .bg-creme{background:var(--creme)}
+  .bg-verde{background:linear-gradient(135deg,var(--verde-esc),var(--verde) 55%,var(--verde-claro));color:#fff}
+  .center{text-align:center}
+
+  /* Botão */
+  .btn{display:block;width:100%;max-width:460px;margin:22px auto 0;padding:16px 18px;border-radius:10px;
+       background:linear-gradient(180deg,var(--laranja),var(--laranja-esc));color:#fff;font-weight:800;
+       font-size:15px;text-transform:uppercase;text-align:center;text-decoration:none;letter-spacing:.3px;
+       box-shadow:0 6px 18px rgba(242,106,27,.35);animation:pulse 2.2s infinite}
+  .btn:hover{filter:brightness(1.05)}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+
+  /* Espaços de imagem: coloque o arquivo na pasta img/ com o nome indicado */
+  .ph{position:relative;overflow:hidden;border-radius:12px;background:repeating-linear-gradient(45deg,#eef3ea,#eef3ea 10px,#e2eadb 10px,#e2eadb 20px);
+      border:2px dashed #8fae84;display:flex;align-items:center;justify-content:center;text-align:center}
+  .ph::before{content:attr(data-label);font-size:12px;font-weight:700;color:#3f5e37;padding:10px;white-space:pre-line}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ph.ok{background:none;border:0}
+  .ph.ok::before{content:none}
+  .ph.contain img{object-fit:contain}
+
+  /* 1. Topo */
+  .hero{padding-top:28px;text-align:center}
+  .hero .ph{aspect-ratio:1/1;max-width:440px;margin:0 auto 18px}
+  .hero h1{font-size:clamp(26px,6vw,40px);max-width:720px;margin:0 auto 10px}
+  .hero .sub{color:var(--cinza);font-size:15px;max-width:560px;margin:0 auto}
+  .preco-box{background:linear-gradient(135deg,var(--verde-esc),var(--verde-claro));color:#fff;border-radius:16px;
+             max-width:520px;margin:22px auto 0;padding:22px 18px 24px}
+  .preco-box .de{font-size:15px;opacity:.85}
+  .preco-box .de s{opacity:.9}
+  .preco-box .por{font-size:clamp(26px,6vw,34px);font-weight:800}
+  .preco-box .btn{margin-top:14px}
+  .seta{margin:26px auto 0;width:34px;height:34px;border-radius:50%;border:2px solid #ccd6c8;display:flex;align-items:center;justify-content:center;color:#7c8a78}
+
+  /* 2. Problema */
+  .caixa-verde{background:linear-gradient(135deg,var(--verde-esc),var(--verde-claro));color:#fff;border-radius:16px;padding:22px 18px;max-width:760px;margin:0 auto}
+  .caixa-verde p{text-align:center;margin-bottom:16px}
+  .sem{display:grid;grid-template-columns:1fr;gap:10px}
+  .sem li{list-style:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:9px 12px;font-size:14px;font-weight:600}
+  .ponte{max-width:640px;margin:20px auto 0;text-align:center;font-size:15px}
+  .ponte b{color:var(--verde)}
+
+  /* 3. Vitrine */
+  .grid-receitas{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .receita{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .receita .ph{aspect-ratio:1/1;border-radius:0;border-width:0 0 2px}
+  .receita span{display:block;color:var(--texto);font-size:13px;font-weight:700;text-align:center;padding:10px 8px}
+
+  /* 4. Autoridade */
+  .autoridade{display:grid;grid-template-columns:1fr;gap:22px;align-items:center;max-width:860px;margin:0 auto}
+  .autoridade p{margin-bottom:12px;font-size:15px}
+  .autoridade .ph{aspect-ratio:1/1;max-width:380px;margin:0 auto;width:100%;border-radius:18px;box-shadow:0 12px 30px rgba(18,58,16,.18)}
+  .autoridade .btn{margin-left:0}
+  .pendente{background:#fff3cd;border:1px dashed #d4a72c;padding:2px 6px;border-radius:4px}
+
+  /* 5. Bônus */
+  .bonus-titulo{max-width:760px;margin:0 auto 26px}
+  /* Celular: card horizontal (imagem à esquerda, texto à direita, etiqueta no canto) */
+  .grid-bonus{display:grid;grid-template-columns:1fr;gap:22px;max-width:560px;margin:0 auto}
+  .bonus{position:relative;background:#fff;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.08);
+         display:grid;grid-template-columns:112px 1fr;column-gap:14px;align-items:start;padding:26px 14px 16px}
+  .bonus .ph{grid-row:1/4;aspect-ratio:1/1;border-radius:10px;border:1px solid #e9eee6;background-color:#fff}
+  .bonus .ph.ok{border:1px solid #e9eee6}
+  .bonus .tag{position:absolute;top:-11px;left:-6px;background:var(--verde);color:#fff;font-size:11px;font-weight:800;
+              padding:4px 12px;border-radius:999px;letter-spacing:.3px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  .bonus h3{font-size:15.5px;line-height:1.25;color:var(--verde);margin-bottom:6px}
+  .bonus p{font-size:13px;color:var(--cinza);line-height:1.4}
+  .bonus .valor{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:13px}
+  .bonus .valor s{color:#c0392b;font-weight:700}
+  .bonus .valor b{background:#dff5e1;color:#1e8a3a;font-size:12px;font-weight:800;padding:4px 10px;border-radius:8px}
+  .soma{max-width:640px;margin:24px auto 0;text-align:center;font-size:15px}
+  .soma b{color:var(--laranja-esc)}
+
+  /* 6/7/8. Oferta */
+  .grid-planos{display:grid;grid-template-columns:1fr;gap:22px;align-items:start;max-width:860px;margin:0 auto}
+  .plano{border-radius:18px;overflow:hidden}
+  .plano .topo{padding:12px;text-align:center;font-weight:800;font-size:14px;letter-spacing:.3px}
+  .plano .topo small{display:block;font-weight:600;font-size:12px;opacity:.9}
+  .plano .corpo{padding:20px 18px 24px}
+  .premium{background:linear-gradient(160deg,var(--verde-esc),var(--verde) 60%,var(--verde-claro));color:#fff;box-shadow:0 10px 30px rgba(18,58,16,.35)}
+  .premium .topo{background:rgba(255,255,255,.12)}
+  .premium .ph{aspect-ratio:4/3;margin-bottom:16px;background:repeating-linear-gradient(45deg,#2c6b25,#2c6b25 10px,#285f22 10px,#285f22 20px);border-color:#8fc283}
+  .premium .ph::before{color:#e3f1df}
+  .premium .ph.ok{background:none;border:0}
+  .alerta{font-weight:700;text-align:center;margin-bottom:16px}
+  .lista{list-style:none;font-size:14px}
+  .lista li{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .basico .lista li{border-bottom:1px solid #e6ebe3}
+  .preco-final{text-align:center;margin-top:18px}
+  .preco-final .valor{font-size:40px;font-weight:800;line-height:1}
+  .preco-final .off{display:inline-block;background:var(--laranja);color:#fff;font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px;vertical-align:middle;margin-left:6px}
+  .preco-final .parc{font-size:14px;opacity:.85;margin-top:6px}
+  .basico{background:#fff;border:2px solid #dfe7da}
+  .basico .topo{background:var(--verde);color:#fff}
+  .basico h3{font-size:17px;margin-bottom:8px}
+  .basico .intro{font-size:14px;color:var(--cinza);margin-bottom:14px}
+  .basico .preco-final .valor{color:var(--verde)}
+  .basico .btn{background:linear-gradient(180deg,var(--verde-claro),var(--verde));box-shadow:0 6px 18px rgba(31,90,26,.3);animation:none}
+  /* ===== Plano Premium com efeitos ===== */
+  @property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+  .grid-planos{padding-top:18px}
+  .premium{position:relative;isolation:isolate;overflow:visible;border-radius:20px;
+           box-shadow:0 18px 45px rgba(18,58,16,.45),0 0 0 1px rgba(255,255,255,.08) inset}
+  .premium::before{content:"";position:absolute;inset:-3px;border-radius:23px;z-index:-1;
+           background:conic-gradient(from var(--ang),#ffd54a,#ff8a3d,#8be37a,#ffd54a 50%,#ff8a3d,#8be37a,#ffd54a);
+           animation:girar 5s linear infinite}
+  .premium::after{content:"";position:absolute;inset:-3px;border-radius:23px;z-index:-2;filter:blur(18px);opacity:.55;
+           background:conic-gradient(from var(--ang),#ffd54a,#ff8a3d,#8be37a,#ffd54a);animation:girar 5s linear infinite}
+  .premium > .topo,.premium > .corpo{position:relative}
+  .premium > .topo{border-radius:20px 20px 0 0;background:linear-gradient(160deg,#0f3a0c,#1a5216);padding-top:22px}
+  .premium > .corpo{border-radius:0 0 20px 20px;background:linear-gradient(170deg,#1a5216,var(--verde) 55%,var(--verde-claro))}
+  @keyframes girar{to{--ang:360deg}}
+  .fita{position:absolute;top:-16px;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap;
+        background:linear-gradient(90deg,#f7b733,#ffd54a,#f7b733);background-size:200% 100%;color:#4a2a00;
+        font-weight:800;font-size:13px;letter-spacing:.6px;padding:7px 18px;border-radius:999px;
+        box-shadow:0 6px 16px rgba(247,183,51,.45);animation:fita 2.5s linear infinite}
+  @keyframes fita{to{background-position:-200% 0}}
+  .flutua img{animation:flutua 4s ease-in-out infinite}
+  @keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .sub-lista{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#bfe8b5;margin:6px 0 4px}
+  .sub-lista.ouro{color:#ffd54a;margin-top:16px}
+  .premium .lista li{display:flex;gap:10px;align-items:flex-start;padding:7px 0}
+  .premium .lista i{font-style:normal;flex:0 0 22px;height:22px;border-radius:50%;background:#7ed957;color:#0f3a0c;
+                    font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .premium .bonus-lista li{display:block;position:relative;padding-left:32px}
+  .premium .bonus-lista i{position:absolute;left:0;top:7px;background:none;font-size:15px}
+  .premium .bonus-lista b{color:#ffd54a}
+  .caixa-preco{margin-top:20px;text-align:center;background:rgba(255,255,255,.08);border:1px dashed rgba(255,213,74,.6);
+               border-radius:16px;padding:16px 12px}
+  .de-premium{font-size:14px;opacity:.9}
+  .de-premium s{color:#ffb3a7}
+  .caixa-preco .valor{font-size:46px;font-weight:800;line-height:1.1;color:#fff;text-shadow:0 4px 18px rgba(255,213,74,.35)}
+  .caixa-preco .off{display:inline-block;background:var(--laranja);color:#fff;font-size:12px;font-weight:800;padding:4px 9px;
+                    border-radius:6px;vertical-align:middle;margin-left:8px;animation:pulse 1.8s infinite}
+  .caixa-preco .parc{font-size:14px;opacity:.85;margin-top:4px}
+  .economia{display:inline-block;margin-top:10px;background:#ffd54a;color:#4a2a00;font-weight:800;font-size:12.5px;
+            padding:5px 12px;border-radius:999px}
+  .btn.brilho{position:relative;overflow:hidden}
+  .btn.brilho::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+                     background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+                     transform:skewX(-20deg);animation:reflexo 2.8s ease-in-out infinite}
+  @keyframes reflexo{0%{left:-60%}60%,100%{left:130%}}
+  @media (prefers-reduced-motion:reduce){.premium::before,.premium::after,.fita,.flutua img,.btn,.btn.brilho::after,.caixa-preco .off{animation:none}}
+  .selos{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:14px;font-size:12px;opacity:.85}
+
+  /* 9. Prova social */
+  .grid-provas{display:grid;grid-template-columns:1fr;gap:16px;max-width:860px;margin:0 auto}
+  .grid-provas .ph{aspect-ratio:9/16;max-width:300px;width:100%;margin:0 auto;background-color:#fff}
+  .depo{max-width:640px;margin:22px auto 0;background:#fff;border-radius:12px;padding:16px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+  .aval{position:relative;max-width:900px;margin:0 auto}
+  .aval-trilho{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 4px 14px;scrollbar-width:none}
+  .aval-trilho::-webkit-scrollbar{display:none}
+  .aval-card{flex:0 0 82%;scroll-snap-align:start;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08);display:flex;flex-direction:column}
+  .aval-card .ph{aspect-ratio:4/5;border-radius:0;border-width:0 0 2px}
+  .aval-info{padding:14px 16px 18px}
+  .estrelas{color:#f5a623;font-size:18px;letter-spacing:2px}
+  .estrelas span{color:#d9d9d9}
+  .aval-texto{font-size:14px;margin:8px 0 10px;color:var(--texto)}
+  .aval-nome{font-weight:700;font-size:14px;color:var(--verde)}
+  .aval-nome small{font-weight:500;color:var(--cinza)}
+  .aval-seta{display:none;position:absolute;top:40%;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:var(--verde);color:#fff;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+  .aval-seta.esq{left:-12px}.aval-seta.dir{right:-12px}
+  .aval-dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+  .aval-dots button{width:9px;height:9px;border-radius:50%;border:0;background:#c9d6c4;cursor:pointer;padding:0}
+  .aval-dots button.on{background:var(--verde);width:22px;border-radius:6px}
+  @media(min-width:720px){.aval-card{flex-basis:calc((100% - 28px)/3)}.aval-seta{display:block}}
+  .pill{display:block;width:max-content;margin:22px auto 0;background:var(--verde);color:#fff;font-weight:800;padding:10px 20px;border-radius:999px;font-size:14px}
+
+  /* 10. Garantia */
+  .garantia{display:grid;grid-template-columns:1fr;gap:22px;align-items:center;max-width:820px;margin:0 auto}
+  .selo{width:170px;height:170px;margin:0 auto;border-radius:50%;background:#fff;color:var(--verde);display:flex;flex-direction:column;align-items:center;justify-content:center;
+        border:8px double var(--verde-claro);box-shadow:0 0 0 6px rgba(255,255,255,.25);text-align:center}
+  .selo b{font-size:54px;line-height:1}
+  .selo span{font-weight:800;font-size:14px;text-transform:uppercase}
+  .garantia h2{text-align:left;margin-bottom:6px}
+  .garantia h3{font-size:18px;margin-bottom:12px}
+  .garantia p{font-size:15px;margin-bottom:10px;opacity:.95}
+
+  /* 11. FAQ */
+  .faq{max-width:720px;margin:0 auto;display:grid;gap:10px}
+  .faq details{background:var(--verde);color:#fff;border-radius:10px;overflow:hidden}
+  .faq summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;font-size:15px;display:flex;justify-content:space-between;gap:10px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:20px;line-height:1}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{background:#fff;color:var(--texto);padding:14px 16px;font-size:14.5px;border:2px solid var(--verde);border-top:0;border-radius:0 0 10px 10px}
+
+  /* Computador (a partir de 960px): bônus em 4 colunas e planos lado a lado.
+     Abaixo disso (celular e tablet) os planos ficam um embaixo do outro. */
+  @media(min-width:960px){
+    .grid-bonus{grid-template-columns:repeat(4,1fr);max-width:none}
+    .bonus{display:flex;flex-direction:column;padding:26px 14px 16px}
+    .bonus .ph{width:100%;margin-bottom:12px}
+    .bonus .valor{margin-top:auto;padding-top:10px}
+    .grid-planos{grid-template-columns:1.15fr .85fr}
+  }
+  footer{background:var(--verde-esc);color:#d7e6d3;text-align:center;font-size:13px;padding:22px 18px}
+
+  @media(min-width:720px){
+    section{padding:64px 0}
+    .sem{grid-template-columns:1fr 1fr}
+    .grid-receitas{grid-template-columns:repeat(4,1fr)}
+    .autoridade{grid-template-columns:.8fr 1.2fr;gap:36px}
+    .grid-provas{grid-template-columns:repeat(3,1fr)}
+    .garantia{grid-template-columns:auto 1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     COMO TROCAR AS IMAGENS
+     Coloque os arquivos na pasta img/ (ao lado deste index.html)
+     com o nome indicado em cada espaço. Enquanto o arquivo não
+     existir, aparece o quadro tracejado com a descrição.
+     ========================================================= -->
+
+<!-- 1. TOPO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="ph contain" data-label="MOCKUP DO TOPO&#10;2 tablets: Nutri Eliane + capa do produto&#10;img/hero.webp (1200×800)">
+      <img src="img/hero.webp" alt="Frutas Fácil Fit no tablet" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">
+    </div>
+    <h1>Melhore sua alimentação com mais de <span class="destaque">350 receitas práticas com frutas.</span></h1>
+    <p class="sub">Organize sua alimentação, economize tempo e ainda coma bem todos os dias.</p>
+    <div class="preco-box">
+      <div class="de">De <s>R$67,00</s></div>
+      <div class="por">Por apenas R$10</div>
+      <a href="#oferta" class="btn">Quero praticidade na cozinha e no meu dia</a>
+    </div>
+    <div class="seta" aria-hidden="true">⌄</div>
+  </div>
+</header>
+
+<!-- 2. PROBLEMA E DESEJO -->
+<section class="bg-creme">
+  <div class="wrap">
+    <h2>✨ Você não precisa mais escolher entre <span class="destaque">se alimentar bem ou ter tempo para viver</span></h2>
+    <div class="caixa-verde">
+      <p>Imagine chegar em casa cansada, abrir a geladeira… e encontrar uma refeição prática, saudável e deliciosa, feita com frutas, te esperando.</p>
+      <ul class="sem">
+        <li>❌ Sem delivery caro</li>
+        <li>❌ Sem culpa</li>
+        <li>❌ Sem dor de cabeça</li>
+        <li>❌ Sem fruta estragando na fruteira</li>
+        <li>❌ Sem comer mal</li>
+        <li>❌ Sem se sentir cansada e com sono</li>
+        <li>❌ Sem ficar sem disposição durante o dia</li>
+        <li>❌ Sem ter que comer sempre a mesma coisa</li>
+      </ul>
+    </div>
+    <p class="ponte">Isso não é um sonho, é o que você vai viver com o <b>Frutas Fácil Fit</b>, a compilação de receitas com frutas da <b>Nutricionista Eliane Almeida</b>.</p>
+    <p class="ponte">E eu vou te mostrar como mudar esse cenário agora.</p>
+  </div>
+</section>
+
+<!-- 3. VITRINE DE RECEITAS -->
+<section class="bg-verde">
+  <div class="wrap">
+    <h2>❓ Você está preparada para incluir receitas gostosas como essas no seu dia a dia?</h2>
+    <div class="grid-receitas">
+      <div class="receita"><div class="ph" data-label="img/receita-1.webp&#10;quadrada"><img src="img/receita-1.webp" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div><span>Bowl de açaí com frutas</span></div>
+      <div class="receita"><div class="ph" data-label="img/receita-2.webp&#10;quadrada"><img src="img/receita-2.webp" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div><span>Frutas picadas para a semana</span></div>
+      <div class="receita"><div class="ph" data-label="img/receita-3.webp&#10;quadrada"><img src="img/receita-3.webp" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div><span>Salada de frutas no copo</span></div>
+      <div class="receita"><div class="ph" data-label="img/receita-4.webp&#10;quadrada"><img src="img/receita-4.webp" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div><span>Pré-treino de iogurte com banana e granola</span></div>
+      <div class="receita"><div class="ph" data-label="img/receita-5.webp&#10;quadrada"><img src="img/receita-5.webp" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div><span>Kits de frutas congeladas para vitamina</span></div>
+      <div class="receita"><div class="ph" data-label="img/receita-6.webp&#10;quadrada"><img src="img/receita-6.webp" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div><span>Vitamina de açaí com banana e whey</span></div>
+      <div class="receita"><div class="ph" data-label="img/receita-7.webp&#10;quadrada"><img src="img/receita-7.webp" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div><span>Creme de iogurte com frutas vermelhas</span></div>
+      <div class="receita"><div class="ph" data-label="img/receita-8.webp&#10;quadrada"><img src="img/receita-8.webp" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div><span>Picolé de iogurte com frutas</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. AUTORIDADE -->
+<section>
+  <div class="wrap">
+    <h2>Quem é a Nutri Eliane Almeida?</h2>
+    <div class="autoridade">
+    <div class="ph" data-label="FOTO DA NUTRI ELIANE&#10;img/nutri-eliane.webp (800×800)">
+      <img src="img/nutri-eliane.webp" alt="Nutricionista Eliane Almeida" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">
+    </div>
+    <div>
+      <p>Assim como você, já fui refém da correria, comia mal, vivia cansada e sem tempo pra nada.</p>
+      <p>Foi quando transformei minha vida com receitas saudáveis com frutas, que cabem na geladeira e na rotina. Agora quero mostrar que você também pode.</p>
+      <p>Se você quer preparar receitas práticas com frutas para garantir uma alimentação saudável todos os dias, sem complicação, sem perder horas na cozinha, e com muito mais economia.</p>
+      <p><b>Eu sou a pessoa certa pra te guiar e te direcionar nessa jornada!</b></p>
+      <p><b>Vamos juntas?</b></p>
+      <a href="#oferta" class="btn">Sim, quero transformar minha alimentação agora!</a>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. BÔNUS -->
+<section class="bg-creme">
+  <div class="wrap">
+    <h2 class="bonus-titulo">E ainda tem mais! Adquirindo o "Frutas Fácil Fit" hoje, <span class="destaque">você receberá totalmente grátis 4 Bônus Exclusivos!</span></h2>
+    <div class="grid-bonus">
+      <div class="bonus">
+        <div class="ph" data-label="MOCKUP BÔNUS 1&#10;img/bonus-1.webp"><img src="img/bonus-1.webp" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div>
+        <span class="tag">BÔNUS 1</span>
+        <h3>Listas de compras prontas para economizar tempo</h3>
+        <p>Saiba exatamente quais frutas e ingredientes comprar pra manter a alimentação saudável sem desperdício e gastando pouco.</p>
+        <div class="valor"><s>R$37,90</s> <b>✓ GRÁTIS HOJE</b></div>
+      </div>
+      <div class="bonus">
+        <div class="ph" data-label="MOCKUP BÔNUS 2&#10;img/bonus-2.webp"><img src="img/bonus-2.webp" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div>
+        <span class="tag">BÔNUS 2</span>
+        <h3>Domine a conservação das frutas sem perder o sabor</h3>
+        <p>Guia definitivo pra higienizar e conservar suas frutas sem escurecer, amolecer ou perder a textura.</p>
+        <div class="valor"><s>R$27,90</s> <b>✓ GRÁTIS HOJE</b></div>
+      </div>
+      <div class="bonus">
+        <div class="ph" data-label="MOCKUP BÔNUS 3&#10;img/bonus-3.webp"><img src="img/bonus-3.webp" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div>
+        <span class="tag">BÔNUS 3</span>
+        <h3>Guia de Porções &amp; Preparo Antecipado</h3>
+        <p>Aprenda a dividir suas porções do jeito certo e deixar suas receitas adiantadas sem perder sabor, textura ou nutrientes.</p>
+        <div class="valor"><s>R$27,90</s> <b>✓ GRÁTIS HOJE</b></div>
+      </div>
+      <div class="bonus">
+        <div class="ph" data-label="MOCKUP BÔNUS 4&#10;img/bonus-4.webp"><img src="img/bonus-4.webp" alt="" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div>
+        <span class="tag">BÔNUS 4</span>
+        <h3>Modo Preguiça Ativado</h3>
+        <p>Um mini guia direto ao ponto pra te ajudar a vencer a preguiça de preparar suas receitas.</p>
+        <div class="valor"><s>R$17,90</s> <b>✓ GRÁTIS HOJE</b></div>
+      </div>
+    </div>
+    <p class="soma">Se fosse comprar cada um desses guias separadamente, pagaria mais de R$107. Hoje, você leva tudo por apenas <b>R$19,90</b>.</p>
+  </div>
+</section>
+
+<!-- 6/7/8. OFERTA -->
+<section id="oferta">
+  <div class="wrap">
+    <h2>Comece agora mesmo e descubra a felicidade de <span class="destaque">comer bem todos os dias</span> sem ver suas frutas estragando na fruteira.</h2>
+    <div class="grid-planos">
+
+      <div class="plano premium">
+        <div class="fita">⭐ MAIS VENDIDO ⭐</div>
+        <div class="topo">PLANO PREMIUM<small>Disponível somente hoje!</small></div>
+        <div class="corpo">
+          <div class="ph flutua" data-label="MOCKUP DO PRODUTO COMPLETO&#10;img/premium.webp (1000×750)">
+            <img src="img/premium.webp" alt="Frutas Fácil Fit completo" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">
+          </div>
+          <p class="alerta">⚠️ Última chance para organizar sua alimentação e ganhar tempo todos os dias, por menos que o preço de um café.</p>
+          <div class="sub-lista">O que você recebe</div>
+          <ul class="lista">
+            <li><i>✓</i>350 receitas práticas com frutas, testadas e validadas por nutricionista</li>
+            <li><i>✓</i>Videoaulas passo a passo pra preparar sem erro</li>
+            <li><i>✓</i>Acesso exclusivo no aplicativo</li>
+            <li><i>✓</i>Atualizações de receitas</li>
+            <li><i>✓</i>Garantia de 7 dias</li>
+            <li><i>✓</i>Suporte no WhatsApp</li>
+            <li><i>✓</i>Acesso vitalício</li>
+          </ul>
+          <div class="sub-lista ouro">🎁 + Bônus exclusivos</div>
+          <ul class="lista bonus-lista">
+            <li><i>🎁</i><b>BÔNUS 1:</b> Listas de compras prontas para economizar tempo</li>
+            <li><i>🎁</i><b>BÔNUS 2:</b> Domine a conservação das frutas sem perder o sabor</li>
+            <li><i>🎁</i><b>BÔNUS 3:</b> Guia de Porções &amp; Preparo Antecipado</li>
+            <li><i>🎁</i><b>BÔNUS 4:</b> Modo Preguiça Ativado</li>
+            <li><i>🎁</i>Guia de Potes e Embalagens Ideais</li>
+            <li><i>🎁</i>Manual de Caldas e Coberturas Fit</li>
+            <li><i>🎁</i>Lista de Compras para um Mês</li>
+            <li><i>🎁</i>Tabela de Validade das Frutas</li>
+            <li><i>🎁</i>Guia de Combinações de Sabores com Frutas</li>
+            <li><i>🎁</i>Planner semanal para ter sua rotina alimentar resolvida</li>
+            <li><i>🎁</i>Tabela de Equivalência e Substituições Saudáveis</li>
+          </ul>
+          <div class="caixa-preco">
+            <div class="de-premium">De <s>R$67,00</s> por apenas</div>
+            <div><span class="valor">R$ 19,90</span><span class="off">67% OFF</span></div>
+            <div class="parc">Ou 4x de R$ 5,53</div>
+            <div class="economia">Você economiza R$ 47,10 hoje</div>
+          </div>
+          <!-- Trocar # pelo link do checkout do Premium -->
+          <a href="#" class="btn brilho">Sim, quero levar tudo antes que acabe!</a>
+          <div class="selos"><span>🔒 Compra segura</span><span>⚡ Acesso imediato</span><span>🛡 7 dias de garantia</span></div>
+        </div>
+      </div>
+
+      <div class="plano basico">
+        <div class="topo">PLANO BÁSICO<small>Disponível somente hoje!</small></div>
+        <div class="corpo">
+          <h3>🧾 Oferta Básica:</h3>
+          <p class="intro">Aproveite essa oportunidade única pra transformar sua rotina e alimentação sem perder tempo na cozinha!</p>
+          <ul class="lista">
+            <li>✅ Livro digital com mais de 150 receitas</li>
+            <li>✅ Acesso por 6 meses</li>
+            <li>✅ Garantia de 7 dias</li>
+          </ul>
+          <div class="preco-final">
+            <span class="valor">R$ 10</span>
+            <div class="parc">Ou 2x de R$ 5,36</div>
+          </div>
+          <!-- Trocar # pelo link do checkout do Básico -->
+          <a href="#" class="btn">Quero parar de perder tempo!</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 9. PROVA SOCIAL (só com prints reais do Frutas Fácil Fit) -->
+<section class="bg-creme">
+  <div class="wrap">
+    <h2>💬 Legal Eliane! Mas… <span class="destaque">E quem já testou, aprovou mesmo?</span></h2>
+    <p class="center" style="margin:-8px auto 22px;max-width:620px">Essas são as mensagens que recebo diariamente como feedback do Frutas Fácil Fit:</p>
+    <!-- Carrossel de avaliações estilo e-commerce (arrastar no celular, setas no computador).
+         Preencha a lista AVALIACOES no script logo abaixo com avaliações REAIS de compradoras. -->
+    <div class="aval">
+      <button class="aval-seta esq" aria-label="Anterior">‹</button>
+      <div class="aval-trilho" id="aval-trilho"></div>
+      <button class="aval-seta dir" aria-label="Próxima">›</button>
+    </div>
+    <div class="aval-dots" id="aval-dots"></div>
+    <span class="pill"><span class="pendente" style="background:none;border:0;color:#fff">+[NÚMERO REAL]</span> mulheres satisfeitas</span>
+    <script>
+      // Uma linha por avaliação real: nome, cidade, estrelas (1–5), texto e foto (opcional, em img/).
+      const AVALIACOES = [
+        { nome: "", cidade: "", estrelas: 5, texto: "", foto: "img/avaliacao-1.webp" },
+        { nome: "", cidade: "", estrelas: 5, texto: "", foto: "img/avaliacao-2.webp" },
+        { nome: "", cidade: "", estrelas: 5, texto: "", foto: "img/avaliacao-3.webp" },
+        { nome: "", cidade: "", estrelas: 5, texto: "", foto: "img/avaliacao-4.webp" },
+        { nome: "", cidade: "", estrelas: 5, texto: "", foto: "img/avaliacao-5.webp" },
+        { nome: "", cidade: "", estrelas: 5, texto: "", foto: "img/avaliacao-6.webp" }
+      ];
+      (function(){
+        const trilho = document.getElementById('aval-trilho'), dots = document.getElementById('aval-dots');
+        const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+        AVALIACOES.forEach((a, i) => {
+          const vazio = !a.nome || !a.texto;
+          const card = document.createElement('article');
+          card.className = 'aval-card';
+          card.innerHTML =
+            '<div class="ph" data-label="FOTO DA CLIENTE (opcional)\n' + esc(a.foto) + '">' +
+              '<img src="' + esc(a.foto) + '" alt="" onload="this.parentNode.classList.add(\'ok\')" onerror="this.remove()"></div>' +
+            '<div class="aval-info">' +
+              '<div class="estrelas">' + '★'.repeat(a.estrelas) + '<span>' + '★'.repeat(5 - a.estrelas) + '</span></div>' +
+              '<p class="aval-texto">' + (vazio ? '<span class="pendente">[Avaliação real da cliente]</span>' : '“' + esc(a.texto) + '”') + '</p>' +
+              '<div class="aval-nome">' + (vazio ? '<span class="pendente">[Nome]</span>' : esc(a.nome)) +
+                (a.cidade ? ' <small>· ' + esc(a.cidade) + '</small>' : '') + '</div>' +
+            '</div>';
+          trilho.appendChild(card);
+          const d = document.createElement('button'); d.setAttribute('aria-label', 'Avaliação ' + (i + 1));
+          d.onclick = () => card.scrollIntoView({behavior: 'smooth', block: 'nearest', inline: 'start'});
+          dots.appendChild(d);
+        });
+        const passo = () => (trilho.querySelector('.aval-card') || {offsetWidth: 300}).offsetWidth + 14;
+        document.querySelector('.aval-seta.esq').onclick = () => trilho.scrollBy({left: -passo(), behavior: 'smooth'});
+        document.querySelector('.aval-seta.dir').onclick = () => trilho.scrollBy({left: passo(), behavior: 'smooth'});
+        const marcar = () => {
+          const i = Math.round(trilho.scrollLeft / passo());
+          [...dots.children].forEach((d, j) => d.classList.toggle('on', j === i));
+        };
+        trilho.addEventListener('scroll', () => requestAnimationFrame(marcar)); marcar();
+      })();
+    </script>
+  </div>
+</section>
+
+<!-- 10. GARANTIA -->
+<section class="bg-verde">
+  <div class="wrap garantia">
+    <div class="selo"><b>7</b><span>dias de<br>garantia</span></div>
+    <div>
+      <h2>SEM RISCOS PARA VOCÊ</h2>
+      <h3>Satisfação garantida ou seu dinheiro de volta.</h3>
+      <p>Eu acredito tanto no poder transformador do Frutas Fácil Fit que decidi tirar todo o risco das suas mãos.</p>
+      <p>Você terá 7 dias para experimentar e começar sua jornada. Se por qualquer motivo você sentir que o Frutas Fácil Fit não é para você, basta enviar um e-mail e eu devolvo 100% do seu investimento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11. FAQ -->
+<section>
+  <div class="wrap">
+    <h2>Perguntas Frequentes</h2>
+    <div class="faq">
+      <details><summary>O acesso é realmente vitalício?</summary><p>Sim! Uma vez que você adquire o Frutas Fácil Fit, terá acesso para sempre a todo o conteúdo e atualizações futuras. Não há mensalidades ou taxas adicionais.</p></details>
+      <details><summary>Como vou receber o material?</summary><p>Após a compra, você receberá o Frutas Fácil Fit diretamente no seu e-mail e WhatsApp para começar a usar imediatamente.</p></details>
+      <details><summary>As receitas têm passo a passo completo?</summary><p>Sim! Todas têm modo de preparo detalhado e fácil de seguir.</p></details>
+      <details><summary>Terei suporte se tiver dúvidas?</summary><p>Claro! Além da comunidade exclusiva, você terá acesso direto ao nosso suporte técnico no WhatsApp.</p></details>
+      <details><summary>E se eu não ficar satisfeita?</summary><p>Oferecemos garantia total de 7 dias. Se não ficar satisfeita por qualquer motivo, devolvemos 100% do seu dinheiro, sem perguntas.</p></details>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Reserva: em navegadores sem "text-wrap", gruda as duas últimas palavras de cada frase
+  // para nenhuma palavra ficar sozinha na linha.
+  document.querySelectorAll('h1,h2,h3,p,li,summary,.btn,.receita span,.alerta').forEach(function(el){
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, ultimo = null;
+    while ((n = w.nextNode())) if (n.nodeValue.trim()) ultimo = n;
+    if (!ultimo || el.textContent.trim().split(/\s+/).length < 4) return;
+    var t = ultimo.nodeValue.replace(/\s+$/, ''), i = t.lastIndexOf(' ');
+    if (i > 0) ultimo.nodeValue = t.slice(0, i) + ' ' + t.slice(i + 1);
+  });
+</script>
+
+<footer>Copyright © 2026 Frutas Fácil Fit. Todos os direitos reservados.</footer>
+
+</body>
+</html>
